@@ -1,0 +1,139 @@
+@baseUrl = http://localhost:5249
+@oneExtraChar = x
+
+# ============================================================
+#  Design Patterns 
+# ============================================================
+
+#============================================================
+#  Strategy Pattern
+##  The Strategy pattern is a behavioral design pattern that enables selecting an algorithm's behavior at runtime.
+# #  In this example, we have a payment processing system that can handle different payment methods (e.g., credit card, debit card, PayPal).
+#============================================================
+
+### A1. Make a payment using Visa Card
+POST {{baseUrl}}/api/design-patterns/strategy
+Content-Type: application/json
+
+{
+  "amount": 100.00,
+  "paymentMethod": "VisaCard"
+}
+
+### A2. Make a payment using Master Card
+POST {{baseUrl}}/api/design-patterns/strategy
+Content-Type: application/json
+
+{
+  "amount": 100.00,
+  "paymentMethod": "MasterCard"
+}
+
+### A3. Make a payment using Debit Card
+POST {{baseUrl}}/api/design-patterns/strategy
+Content-Type: application/json
+
+{
+  "amount": 100.00,
+  "paymentMethod": "DebitCard"
+}
+
+### A4. Make a payment using Unknown payment method
+POST {{baseUrl}}/api/design-patterns/strategy
+Content-Type: application/json
+
+{
+  "amount": 100.00,
+  "paymentMethod": "Undefined"
+}
+
+
+#============================================================
+#  Factory Pattern
+# #  The Factory pattern is a creational design pattern that provides an interface for creating objects in a superclass but allows subclasses to alter the type of objects that will be created.
+#============================================================
+
+### A1. Get Microsoft Company
+POST {{baseUrl}}/api/design-patterns/factory
+Content-Type: application/json
+
+{
+  "name": "Microsoft"
+} 
+
+### A2. Get apple Company 
+POST {{baseUrl}}/api/design-patterns/factory
+Content-Type: application/json
+
+{
+  "name": "Apple"
+}
+
+### A3. Get Unknown Company
+POST {{baseUrl}}/api/design-patterns/factory
+Content-Type: application/json
+
+{
+  "name": "Unknown"
+}
+
+
+#============================================================
+#  Pipeline Pattern
+# #  The Pipeline pattern is a behavioral design pattern that allows processing a sequence of data through a series of processing stages (or steps) in a defined order.
+#============================================================
+
+
+### A1. Country not supported
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "amount": 100.00,
+    "currency": "USD",
+    "country": "Unknown"
+} 
+
+### A2. Illegal age
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "age": 16,
+    "amount": 100.00,
+    "currency": "USD",
+    "country": "USA"
+}
+
+### A3. Amount is less than required
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "age": 18,
+    "amount": 4.00,
+    "currency": "USD",
+    "country": "USA"
+} 
+
+### A4. Currency is not supported
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "age": 18,
+    "amount": 10.00,
+    "currency": "Unknown",
+    "country": "USA"
+}
+
+### A5. Currency is not supported
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "name": "John Smith",
+    "age": 18,
+    "amount": 100.00,
+    "currency": "USD",
+    "country": "USA"
+}
+
+
+
+

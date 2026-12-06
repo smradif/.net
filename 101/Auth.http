@@ -1,0 +1,49 @@
+@baseUrl = http://localhost:5249
+@oneExtraChar = x
+
+# ============================================================
+#  Authentication (JWT). Run A1 to A4 first, in order.
+#  A6 logs in; the requests below send its accessToken
+#  as a Bearer token (Authorization header).
+# ============================================================
+
+### A1. Register a user (201 Created; the password is never returned)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "sara.ahmed@example.com",
+  "fullName": "Sara Ahmed",
+  "password": "Clinic2026!"
+}
+
+### A2. Same email again (409 Conflict)
+POST {{baseUrl}}/api/auth/register
+Content-Type: application/json
+
+{
+  "email": "sara.ahmed@example.com",
+  "fullName": "Sara Ahmed",
+  "password": "Clinic2026!"
+}
+
+### A3. Wrong password (401: invalid email or password)
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "sara.ahmed@example.com",
+  "password": "WrongPassword1"
+}
+
+### A4. Log in (200 OK with the access token)
+# @name login
+POST {{baseUrl}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "sara.ahmed@example.com",
+  "password": "Clinic2026!"
+}
+
+

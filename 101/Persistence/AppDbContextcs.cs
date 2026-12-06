@@ -1,0 +1,27 @@
+using _101.Features.Auth;
+using Microsoft.EntityFrameworkCore;
+
+namespace _101.Persistence
+{
+    public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+    {
+        public DbSet<User> Users => Set<User>();
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            // Picks up every IEntityTypeConfiguration<T> in this project (Configurations folder).
+            modelBuilder.ApplyConfigurationsFromAssembly(typeof(AppDbContext).Assembly);
+        }
+
+        //protected override void ConfigureConventions(ModelConfigurationBuilder configurationBuilder)
+        //{
+        //    // Store enums as readable text ("Female"), not numbers, in every table.
+        //    //configurationBuilder.Properties<Gender>().HaveConversion<string>().HaveMaxLength(20);
+        //    //configurationBuilder.Properties<MaritalStatus>().HaveConversion<string>().HaveMaxLength(20);
+        //    //configurationBuilder.Properties<IdentityType>().HaveConversion<string>().HaveMaxLength(20);
+        //    //configurationBuilder.Properties<GuardianRelationship>().HaveConversion<string>().HaveMaxLength(20);
+        //    //configurationBuilder.Properties<EducationLevel>().HaveConversion<string>().HaveMaxLength(20);
+        //    //configurationBuilder.Properties<Religion>().HaveConversion<string>().HaveMaxLength(20);
+        //}
+    }
+}
