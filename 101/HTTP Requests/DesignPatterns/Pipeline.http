@@ -1,0 +1,62 @@
+@baseUrl = http://localhost:5249
+@oneExtraChar = x
+
+# ============================================================
+#  Pipeline Pattern
+#  The Pipeline pattern is a behavioral design pattern that allows processing a sequence of data through a series of processing stages (or steps) in a defined order.
+# ============================================================
+
+
+### A1. Country not supported
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "amount": 100.00,
+    "currency": "USD",
+    "country": "Unknown"
+} 
+
+### A2. Illegal age
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "age": 16,
+    "amount": 100.00,
+    "currency": "USD",
+    "country": "USA"
+}
+
+### A3. Amount is less than required
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "age": 18,
+    "amount": 4.00,
+    "currency": "USD",
+    "country": "USA"
+} 
+
+### A4. Currency is not supported
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "age": 18,
+    "amount": 10.00,
+    "currency": "Unknown",
+    "country": "USA"
+}
+
+### A5. Currency is not supported
+POST {{baseUrl}}/api/design-patterns/pipeline
+Content-Type: application/json
+{
+    "name": "John Smith",
+    "age": 18,
+    "amount": 100.00,
+    "currency": "USD",
+    "country": "USA"
+}
+
+
+
+

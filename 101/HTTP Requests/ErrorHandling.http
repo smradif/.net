@@ -1,0 +1,14 @@
+@baseUrl = http://localhost:5249
+@oneExtraChar = x
+
+#============================================================
+#  Error Handling
+#============================================================
+
+### A1. Get Microsoft Company
+GET {{baseUrl}}/api/error-handling
+Content-Type: application/json
+
+
+
+

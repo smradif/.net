@@ -1,4 +1,6 @@
+using _101.Infrastructure.ErrorHandling.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 
@@ -16,31 +18,49 @@ ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
         Exception exception,
         CancellationToken cancellationToken)
     {
-        var (statusCode, title) = exception switch
+        var problemDetails = new ProblemDetails();
+        if(exception is BaseException baseException)
         {
-            BadHttpRequestException badRequest => (badRequest.StatusCode, "The request is invalid."),
-            DbUpdateException { InnerException: SqlException sql } when DuplicateKeyErrors.Contains(sql.Number)
-                => (StatusCodes.Status409Conflict, "A record with the same unique value already exists."),
-            _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred.")
-        };
-
-        if (statusCode >= StatusCodes.Status500InternalServerError)
+            httpContext.Response.StatusCode = (int)baseException.StatusCode;
+            problemDetails.Title = baseException.Message;
+            problemDetails.Status = (int)baseException.StatusCode;
+        } else
         {
-            logger.LogError(exception, "Unhandled exception for {Method} {Path}",
-                httpContext.Request.Method, httpContext.Request.Path);
+            problemDetails.Title = exception.Message;
+            problemDetails.Status = httpContext.Response.StatusCode;
         }
+        problemDetails.Extensions["traceId"] = httpContext.TraceIdentifier;
+        
+        logger.LogError("{ProblemDetailsTitle}", problemDetails.Title);
+        await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
+        
+        return true;
+        
+        //var (statusCode, title) = exception switch
+        //{
+        //    BadHttpRequestException badRequest => (badRequest.StatusCode, "The request is invalid."),
+        //    DbUpdateException { InnerException: SqlException sql } when DuplicateKeyErrors.Contains(sql.Number)
+        //        => (StatusCodes.Status409Conflict, "A record with the same unique value already exists."),
+        //    _ => (StatusCodes.Status500InternalServerError, "An unexpected error occurred.")
+        //};
 
-        httpContext.Response.StatusCode = statusCode;
+        //if (statusCode >= StatusCodes.Status500InternalServerError)
+        //{
+        //    logger.LogError(exception, "Unhandled exception for {Method} {Path}",
+        //        httpContext.Request.Method, httpContext.Request.Path);
+        //}
 
-        return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
-        {
-            HttpContext = httpContext,
-            Exception = exception,
-            ProblemDetails =
-        {
-            Status = statusCode,
-            Title = title
-        }
-        });
+        //httpContext.Response.StatusCode = statusCode;
+
+        //return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
+        //{
+        //    HttpContext = httpContext,
+        //    Exception = exception,
+        //    ProblemDetails =
+        //{
+        //    Status = statusCode,
+        //    Title = title
+        //}
+        //});
     }
 }

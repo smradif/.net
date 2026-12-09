@@ -24,10 +24,7 @@ namespace _101.Infrastructure
             services.ConfigureHttpJsonOptions(options =>
                 options.SerializerOptions.Converters.Add(new CustomStringEnumConverterFactory()));
 
-            services.AddProblemDetails();
-
             services.AddValidation();
-            services.AddExceptionHandler<GlobalExceptionHandler>();
 
             // One clock for the whole app: Singleton. Handlers ask TimeProvider for "now" instead of DateTime.UtcNow,
             // so tests can swap in a fake clock.
@@ -35,6 +32,16 @@ namespace _101.Infrastructure
 
             return services;
         }
+
+        public static IServiceCollection AddExceptionHandlers(this IServiceCollection services)
+        {
+            services.AddExceptionHandler<CompanyNotFoundExceptionHandler>();
+            services.AddExceptionHandler<GlobalExceptionHandler>();
+            services.AddProblemDetails();
+
+            return services;
+        }
+
 
         /// <summary>
         /// Built-in OpenAPI document generation (.NET 9+). Swagger UI renders it; see Program.cs.

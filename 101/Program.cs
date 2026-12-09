@@ -1,6 +1,7 @@
 using _101.Features;
 using _101.Infrastructure;
 using _101.Infrastructure.Auth;
+using _101.Infrastructure.ErrorHandling;
 using _101.Infrastructure.Http;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -10,6 +11,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddOpenApi()
     .AddJwtAuthentication(builder.Configuration)
     .AddInfrastructure(builder.Configuration)
+    .AddExceptionHandlers()
     .AddFeatures()
     .AddPaymentHandlers(typeof(Program).Assembly)
     .AddCompanies()
@@ -17,9 +19,6 @@ builder.Services.AddOpenApi()
     .AddApiDocs()
     .AddExternalApis(builder.Configuration);   // HttpClient: two outside APIs, two base URLs
 
-
-//.AddLifetimeDemo()
-//.AddExternalApis(builder.Configuration);   // HttpClient: two outside APIs, two base URLs
 
 var app = builder.Build();
 
@@ -32,6 +31,7 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 
+app.UseExceptionHandler();
 app.MapFeatureEndpoints();
 
 app.Run();
