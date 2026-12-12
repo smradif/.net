@@ -2,6 +2,7 @@ using _101.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Identity;
+using _101.Infrastructure.Auth;
 
 
 namespace _101.Features.Auth.Register;

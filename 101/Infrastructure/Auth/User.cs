@@ -1,4 +1,4 @@
-namespace _101.Features.Auth
+namespace _101.Infrastructure.Auth
 {
     public sealed class User
     {

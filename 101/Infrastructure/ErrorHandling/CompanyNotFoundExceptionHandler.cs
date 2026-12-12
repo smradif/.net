@@ -21,6 +21,16 @@ namespace _101.Infrastructure.ErrorHandling
                 await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
                 return true;
             }
+
+            if (exception is CompanyExistException companyExistException)
+            {
+                problemDetails.Status = (int)companyExistException.StatusCode;
+                problemDetails.Title = companyExistException.Message;
+                problemDetails.Extensions["traceId"] = httpContext.TraceIdentifier;
+                httpContext.Response.StatusCode = (int)companyExistException.StatusCode;
+                await httpContext.Response.WriteAsJsonAsync(problemDetails, cancellationToken);
+                return true;
+            }
             return false;
         }
     }

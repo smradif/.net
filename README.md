@@ -26,6 +26,10 @@ dotnet run --project 101\101.API.csproj
 
 The HTTP launch profile listens at `http://localhost:5249`; the HTTPS profile also listens at `https://localhost:7151`. The `.http` files use the HTTP URL by default. OpenAPI is mapped in the Development environment.
 
+## Scalar OpenAPI
+
+The app supports Scalar for interactive OpenAPI documentation. In the Development environment, Scalar is available at `http://localhost:5249/scalar/v1` (or at the equivalent HTTPS launch URL) and the generated OpenAPI document is available at `/openapi/v1.json`. Scalar is enabled through `Scalar.AspNetCore`, `AddOpenApi`, `MapOpenApi`, and `MapScalarApiReference`.
+
 ## Registration and Entity Framework Core
 
 Registration is exposed as `POST /api/auth/register`. The endpoint sends a `RegisterCommand` through MediatR to `RegisterHandler`. FluentValidation checks the email, name, and password before the handler runs. The handler:
@@ -86,6 +90,13 @@ Rules are discovered and registered as transient services through `AddMoneyTrans
 ### Strategy — `POST /api/design-patterns/strategy`
 
 `StrategyHandler` selects an `IPaymentHandler` using the request's `PaymentMethod`. The payment implementations each provide their own `CalculateAmount` behavior and are registered as keyed services by payment method. This keeps the selection mechanism separate from the individual payment calculations. The current examples cover Visa, MasterCard, and debit card; an unknown or unsupported method is rejected. Try the sample requests in `DesignPatterns.http`.
+
+### Repository — `POST /api/design-patterns/company` and `GET /api/design-patterns/company/{id}`
+
+The Repository design pattern separates application queries and commands from Entity Framework Core data-access details. `ICompanyRepository` defines the company data operations, and `CompanyRepository` implements them with `AppDbContext` for lookups, inserts, and removals. MediatR handlers depend on `ICompanyRepository`, so the endpoints do not access the EF Core context directly:
+
+- `POST /api/design-patterns/company` adds a company and returns `200 OK` or a conflict response.
+- `GET /api/design-patterns/company/{id}` returns a company by ID or a conflict response when the company is not found.
 
 ## Testing requests with the `.http` files
 

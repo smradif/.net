@@ -1,7 +1,8 @@
+using Scalar.AspNetCore;
+
 using _101.Features;
 using _101.Infrastructure;
 using _101.Infrastructure.Auth;
-using _101.Infrastructure.ErrorHandling;
 using _101.Infrastructure.Http;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -26,6 +27,7 @@ var app = builder.Build();
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();

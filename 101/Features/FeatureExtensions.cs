@@ -1,5 +1,6 @@
 using _101.Infrastructure.DesignPatterns.Factory;
 using _101.Infrastructure.DesignPatterns.Pipeline.Rules;
+using _101.Infrastructure.DesignPatterns.Repository;
 using _101.Infrastructure.DesignPatterns.Strategy;
 using _101.Infrastructure.Endpoints;
 using FluentValidation;
@@ -60,6 +61,7 @@ namespace _101.Features
             services.AddTransient<ICompanyFactory, CompanyFactory>();
             services.AddTransient<MicrosoftCompany>();
             services.AddTransient<AppleCompany>();
+            services.AddScoped<ICompanyRepository, CompanyRepository>();
 
             return services;
         }

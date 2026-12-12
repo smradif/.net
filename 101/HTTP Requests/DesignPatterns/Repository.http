@@ -1,0 +1,43 @@
+@baseUrl = http://localhost:5249
+@oneExtraChar = x
+
+#============================================================
+#  Repository Pattern
+#  The Repository pattern is a design pattern that provides an abstraction for data access, allowing the application to interact with data sources in a more structured and maintainable way.
+#============================================================
+
+### A1. Get Company
+GET {{baseUrl}}/api/design-patterns/company/1
+
+### A2. Add Company 
+POST {{baseUrl}}/api/design-patterns/company   
+Content-Type: application/json
+
+{
+  "name": "Microsoft"
+}
+
+### A3. Add company with addresses
+POST {{baseUrl}}/api/design-patterns/company   
+Content-Type: application/json
+
+{
+  "name": "PwC",
+  "addresses": [
+    {"addressLine1": "7 More London Riverside", "city": "London", "country": "UK"},
+    {"addressLine1": "1 Embankment Place, London WC2N 6RH", "city": "London", "country": "UK"}
+  ]
+}
+
+### A3. Add company with addresses
+POST {{baseUrl}}/api/design-patterns/company   
+Content-Type: application/json
+
+{
+  "name": "Apple",
+  "addresses": [
+    {"addressLine1": "280 Bishopsgate", "city": "London", "country": "UK"}
+  ]
+}
+
+

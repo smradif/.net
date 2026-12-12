@@ -1,6 +1,7 @@
-using _101.Features.Auth;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+
+using _101.Infrastructure.Auth;
 
 namespace _101.Persistence.Configurations;
 
