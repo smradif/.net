@@ -38,3 +38,5 @@ app.MapFeatureEndpoints();
 
 app.Run();
 
+public partial class Program { }
+
