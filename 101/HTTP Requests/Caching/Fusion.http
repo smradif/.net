@@ -1,0 +1,18 @@
+@baseUrl = http://localhost:5249
+@oneExtraChar = x
+
+#============================================================
+#  Fusion Caching
+#============================================================
+
+### A1. Get a Product Without Caching
+GET {{baseUrl}}/api/caching/nocaching/4999
+
+### A2. Get a Product Without Fusion Caching
+GET {{baseUrl}}/api/caching/fusion/4999
+
+### A2. Delete a Product Without Fusion Caching
+DELETE {{baseUrl}}/api/caching/fusion/4999
+
+
+

@@ -1,13 +1,10 @@
 using _101.Infrastructure.ErrorHandling.Exceptions;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.Data.SqlClient;
-using Microsoft.EntityFrameworkCore;
 
 namespace _101.Infrastructure.ErrorHandling;
 
 public sealed class GlobalExceptionHandler(
-IProblemDetailsService problemDetailsService,
 ILogger<GlobalExceptionHandler> logger) : IExceptionHandler
 {
     // SQL Server error numbers for "duplicate key" (unique index / unique constraint).

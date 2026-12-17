@@ -1,4 +1,5 @@
 using _101.Infrastructure.Auth;
+using _101.Infrastructure.Caching;
 using _101.Infrastructure.DesignPatterns.Repository;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,6 +10,8 @@ namespace _101.Persistence
         public DbSet<User> Users => Set<User>();
 
         public DbSet<Company> Companies => Set<Company>();
+
+        public DbSet<Product> Products => Set<Product>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

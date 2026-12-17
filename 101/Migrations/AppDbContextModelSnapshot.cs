@@ -108,6 +108,32 @@ namespace _101.Migrations
                     b.ToTable("CompanyAddress");
                 });
 
+            modelBuilder.Entity("_101.Infrastructure.DesignPatterns.Repository.Product", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<DateTime>("CreatedAtUtc")
+                        .HasColumnType("datetime2");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<decimal>("Price")
+                        .HasColumnType("decimal(18,2)");
+
+                    b.Property<int>("Stock")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Products");
+                });
+
             modelBuilder.Entity("_101.Infrastructure.DesignPatterns.Repository.CompanyAddress", b =>
                 {
                     b.HasOne("_101.Infrastructure.DesignPatterns.Repository.Company", null)

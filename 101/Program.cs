@@ -11,6 +11,8 @@ var builder = WebApplication.CreateBuilder(args);
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi()
     .AddJwtAuthentication(builder.Configuration)
+    .AddPersistence(builder)
+    .AddCache(builder.Configuration)
     .AddInfrastructure(builder.Configuration)
     .AddExceptionHandlers()
     .AddFeatures()

@@ -17,6 +17,80 @@ dotnet user-secrets set "Jwt:SigningKey" "Replace-with-a-unique-random-key-of-at
 
 Use a unique, securely generated signing key of at least 32 characters; do not use the example placeholder in a real environment. In production, supply the connection string through `ConnectionStrings__101App` and the signing key through `Jwt__SigningKey` environment variables.
 
+## Distributed Caching with Fusion and Redis
+
+The API uses **FusionCache** with **Redis** as a distributed cache backplane for improved performance and multi-instance synchronization.
+
+### Requirements
+
+- Docker and Docker Compose (for running Redis locally)
+- Or a Redis server instance accessible from the application
+
+### Local Setup
+
+Start Redis in Docker using the included `docker-compose.yaml`:
+
+```powershell
+docker-compose up -d
+```
+
+This starts a Redis instance on `localhost:6379`. Configure the Redis connection string in User Secrets:
+
+```powershell
+dotnet user-secrets set "ConnectionStrings:Redis" "localhost:6379" --project 101\101.API.csproj
+```
+
+**Important:** Use `localhost` when running the application on your host machine. If the application runs inside a Docker container, use the service name `redis:6379` instead.
+
+### How Caching Works
+
+**FusionCache** combines:
+- **L1 Cache**: In-process memory cache for ultra-fast access
+- **L2 Cache**: Distributed Redis cache for multi-instance synchronization
+- **Backplane**: Redis pub/sub for real-time cache invalidation across instances
+
+The cache is configured in `Infrastructure/DependencyInjection.cs`:
+
+```csharp
+services.AddFusionCache()
+    .WithDefaultEntryOptions(options =>
+    {
+        options.Duration = TimeSpan.FromMinutes(5);                    // L1 duration
+        options.DistributedCacheDuration = TimeSpan.FromMinutes(5);    // L2 duration
+    })
+    .WithSerializer(new FusionCacheSystemTextJsonSerializer())
+    .WithDistributedCache(options => new RedisCache(new RedisCacheOptions
+    {
+        Configuration = connectionString
+    }))
+    .WithBackplane(new RedisBackplane(new RedisBackplaneOptions
+    {
+        Configuration = connectionString
+    }));
+```
+
+### Using FusionCache in Features
+
+The `IFusionRepository` interface provides cache-aware data access. Inject it into handlers and endpoints:
+
+```csharp
+public class GetCompanyHandler(IFusionRepository repository)
+    : IRequestHandler<GetCompanyQuery, CompanyDto>
+{
+    public async Task<CompanyDto> Handle(GetCompanyQuery request, CancellationToken ct)
+    {
+        var company = await repository.GetCompanyByIdAsync(request.Id, ct);
+        return company.ToDto();
+    }
+}
+```
+
+The `FusionRepository` automatically caches queries with configurable TTL and handles invalidation when data changes.
+
+### Production Deployment
+
+In production, supply the Redis connection string through the `ConnectionStrings__Redis` environment variable. Redis should be deployed as a managed service (e.g., Azure Cache for Redis, AWS ElastiCache) or in a containerized environment with proper persistence and clustering.
+
 Apply the current database migrations, then start the API:
 
 ```powershell
